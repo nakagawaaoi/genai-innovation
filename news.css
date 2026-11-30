@@ -193,13 +193,15 @@
   margin-bottom: 0;
 }
 
-.content-section ul {
+.content-section ul,
+.content-section ol {
   margin: 16px 0 20px 1.25em;
   color: #334155;
   line-height: 1.95;
 }
 
-.content-section ul li {
+.content-section ul li,
+.content-section ol li {
   margin-bottom: 6px;
 }
 
@@ -1100,4 +1102,77 @@ a.pager-link:hover .pager-title {
   .content-section h2 {
     break-after: avoid;
   }
+}
+
+/* 古い記事の冒頭注記（「当時の内容です。現在は〜」の案内） */
+.article-notice {
+  margin: 0 0 28px;
+  padding: 14px 18px;
+  background: var(--paper-2);
+  border-left: 3px solid var(--green);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+.article-notice a {
+  color: var(--green-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 記事本文内のリンク（導入支援ページへの案内など） */
+.content-section p a,
+.case-profile dd a {
+  color: var(--green-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 書き手欄（記事の末尾。小さな丸写真＋名前＋1行プロフィール） */
+.article-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 48px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.article-author-photo {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+}
+.article-author-body p {
+  margin: 0;
+}
+.article-author-label {
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  letter-spacing: 0.04em;
+}
+.article-author-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px !important;
+}
+.article-author-bio {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--ink-2);
+  margin-top: 4px !important;
+}
+/* 書き手欄のすぐ後のお問い合わせ枠は、線が二重にならないよう上の線を消す */
+.article-author + .cta-box {
+  border-top: none;
+  margin-top: 16px;
+}
+@media (max-width: 480px) {
+  .article-author { align-items: flex-start; gap: 12px; }
+  .article-author-photo { width: 52px; height: 52px; }
 }

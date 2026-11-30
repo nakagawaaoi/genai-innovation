@@ -1988,3 +1988,59 @@ footer {
   font-size: 0.8125rem;
   color: var(--ink-2);
 }
+
+/* 会社概要の事業内容（定款の目的6項目）。番号付きリストで、折り返しは番号の右にそろえる */
+.info-table .biz-list {
+  margin: 0;
+  padding-left: 1.6em;
+  list-style: decimal;
+  line-height: 1.8;
+}
+.info-table .biz-list li + li { margin-top: 6px; }
+
+/* パンくずリスト（お知らせ・サービス・採用ページ共通。見た目は news.html と同じ） */
+.breadcrumb-container {
+  margin-bottom: 32px;
+}
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+.breadcrumb-list li a {
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.breadcrumb-list li a:hover {
+  color: var(--ink);
+}
+.breadcrumb-list li:not(:last-child)::after {
+  content: "/";
+  margin-left: 6px;
+  color: var(--line);
+}
+.breadcrumb-list li[aria-current="page"] {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+@media (max-width: 768px) {
+  .breadcrumb-container { margin-bottom: 24px; }
+}
+/* サービス・採用ページは色面の上に置くので、文字を少し濃くして読みやすくする */
+.services-hero .breadcrumb-list,
+.services-hero .breadcrumb-list li a,
+.recruit-main .breadcrumb-list,
+.recruit-main .breadcrumb-list li a {
+  color: var(--ink-2);
+}
+.services-hero .breadcrumb-list li a:hover,
+.recruit-main .breadcrumb-list li a:hover {
+  color: var(--ink);
+}

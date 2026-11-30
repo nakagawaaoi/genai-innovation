@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>新潟の生成AI研修・セミナー｜生成AIイノベーション合同会社</title>
-  <meta name="description" content="新潟の生成AI研修・セミナー。自治体・企業・大学向けに、ChatGPTなど生成AIの基礎から業務での使いこなしまでを講師が直接お伝えします。1時間20,000円（税込）から。人数の上限はありません。新潟市内は訪問無料、オンライン対応。">
+  <meta name="description" content="新潟の生成AI研修・セミナー。自治体・企業・大学向けに、ChatGPTなど生成AIの基礎から業務での使いこなしまでを講師が直接お伝えします。1時間20,000円（税込）から、内容・参加人数・開催場所に応じてお見積りします。新潟市内は訪問無料、オンライン対応。">
   <link rel="canonical" href="https://genai-innov.com/training.html">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0a4a31">
@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css?v=7.3">
-  <link rel="stylesheet" href="services.css?v=1.13">
+  <link rel="stylesheet" href="style.css?v=7.4">
+  <link rel="stylesheet" href="services.css?v=1.14">
   <style>
     /* 研修ページ固有（公開時は training.css に分ける） */
     .services-hero-inner { max-width: 960px; }
@@ -114,6 +114,13 @@ body{background:#f7fbf8}
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://genai-innov.com/#organization",
+        "name": "生成ＡＩイノベーション合同会社",
+        "url": "https://genai-innov.com/",
+        "logo": { "@type": "ImageObject", "url": "https://genai-innov.com/assets/logo.png" }
+      },
+      {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://genai-innov.com/" },
@@ -132,18 +139,20 @@ body{background:#f7fbf8}
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "新潟で生成AI研修を頼むといくらかかりますか？", "acceptedAnswer": { "@type": "Answer", "text": "生成AIイノベーション合同会社の生成AI研修は、1時間20,000円（税込）からです。内容・時間に応じてお見積りします。新潟市内への訪問は無料です。" } },
-          { "@type": "Question", "name": "何人まで受講できますか？", "acceptedAnswer": { "@type": "Answer", "text": "人数の上限はありません。何人でも同じ料金です。" } },
+          { "@type": "Question", "name": "新潟で生成AI研修を頼むといくらかかりますか？", "acceptedAnswer": { "@type": "Answer", "text": "生成AIイノベーション合同会社の生成AI研修は、1時間20,000円（税込）からです。内容・参加人数・開催場所に応じてお見積りします。新潟市内への訪問は無料です。" } },
+          { "@type": "Question", "name": "何人まで受講できますか？", "acceptedAnswer": { "@type": "Answer", "text": "人数の上限はありません。料金は1時間20,000円（税込）からで、内容・参加人数・開催場所に応じてお見積りします。" } },
           { "@type": "Question", "name": "オンラインでも受けられますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。料金は訪問と同じで、交通費・出張費はかかりません。" } },
           { "@type": "Question", "name": "会社の情報をAIに入れても大丈夫ですか？", "acceptedAnswer": { "@type": "Answer", "text": "研修の中で、入力した情報をAIに学習させない設定と、入れてよい情報の線引きを最初にお伝えします。" } }
         ]
       },
       {
         "@type": "WebPage",
+        "@id": "https://genai-innov.com/training.html#webpage",
         "url": "https://genai-innov.com/training.html",
+        "isPartOf": { "@id": "https://genai-innov.com/#website" },
         "name": "新潟の生成AI研修・セミナー",
         "inLanguage": "ja",
-        "dateModified": "2026-11-09",
+        "dateModified": "2026-11-30",
         "publisher": { "@id": "https://genai-innov.com/#organization" }
       }
     ]
@@ -163,9 +172,9 @@ body{background:#f7fbf8}
     <nav id="global-nav" class="global-nav">
       <ul>
         <li><a href="/#about">MISSION</a></li>
-        <li><a href="ai-services.html">SERVICES</a></li>
+        <li><a href="/ai-services.html">SERVICES</a></li>
         <li><a href="/#can-do">CASES</a></li>
-        <li><a href="/#news">NEWS</a></li>
+        <li><a href="/news.html">NEWS</a></li>
         <li><a href="/recruit/" target="_blank" rel="noopener">RECRUIT</a></li>
         <li><a href="/#company">COMPANY</a></li>
         <li><a href="/#contact">CONTACT</a></li>
@@ -176,13 +185,20 @@ body{background:#f7fbf8}
   <!-- ページ見出し -->
   <section class="services-hero reveal">
     <div class="services-hero-inner">
+      <nav class="breadcrumb-container" aria-label="パンくずリスト">
+        <ol class="breadcrumb-list">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="/ai-services.html">事業内容・料金プラン</a></li>
+          <li aria-current="page">生成AI研修・セミナー</li>
+        </ol>
+      </nav>
       <span class="section-tag">AI TRAINING</span>
       <h1>新潟の生成AI研修・セミナー<br><span class="highlight-text">聞いて終わりにしない研修を。</span></h1>
       <p class="services-intro">
         自治体・企業・大学の皆さまに、ChatGPT などの生成AIの基礎から、実際の業務での使いこなしまでを講師が直接お伝えします。
         <strong>1時間20,000円（税込）から</strong>。新潟市を拠点に、新潟県内のご訪問（対面）とオンラインの両方で対応します。
       </p>
-      <p class="page-updated">最終更新：<time datetime="2026-11-09">2026年11月9日</time></p>
+      <p class="page-updated">最終更新：<time datetime="2026-11-30">2026年11月30日</time></p>
     </div>
   </section>
 
@@ -280,7 +296,7 @@ body{background:#f7fbf8}
           <span class="tr-price-tax">（税込）</span>
         </div>
         <ul class="tr-price-points">
-          <li><b>人数の上限なし</b>何人でも同じ料金です</li>
+          <li><b>内容・人数に応じてお見積り</b>内容・参加人数・開催場所に応じてお見積りします（ご相談ください）。人数の上限はありません</li>
           <li><b>会場でもオンラインでも</b>新潟市内へのご訪問は無料です</li>
           <li><b>スライド資料つき</b>当日の資料をお渡しします</li>
         </ul>
@@ -313,6 +329,13 @@ body{background:#f7fbf8}
       <h2>講師紹介</h2>
       <h3>中川 碧偉（なかがわ あおい）<small>　生成AIイノベーション合同会社 代表社員</small></h3>
       <p>新潟大学にて技術経営（MOT）を研究（大学院進学予定）。研究で得た知見を、新潟の企業の現場に還元することを事業の柱としています。当社は新潟県DXパートナー登録企業、新潟大学発ベンチャー（第15号）です。</p>
+      <!-- 主な経歴（個人LPから。研究の手法・結果・対象国は書かない。DERTA名義の登壇は載せない） -->
+      <p class="tr-career-title">主な経歴</p>
+      <ul class="tr-career">
+        <li><span class="tr-career-when">2026年8月</span>IEEE TEMSCON Global 2026（IEEE Technology and Engineering Management Society）で発表「Leapfrogging or Lock-in: Public-Sector AI Trajectories Under Sovereign Constraint from Asia-Pacific」</li>
+        <li><span class="tr-career-when">2025年</span>東京大学 松尾・岩沢研究室が主催する大規模言語モデル（LLM）講座を修了</li>
+        <li><span class="tr-career-when">資格</span>ITパスポート</li>
+      </ul>
       <p><a href="https://nakagawaaoi.github.io/" target="_blank" rel="noopener">プロフィール・研究業績を見る ↗</a></p>
     </div>
   </section>
@@ -323,8 +346,8 @@ body{background:#f7fbf8}
       <span class="section-tag">FAQ</span>
       <h2>研修についてよくあるご質問</h2>
       <dl class="faq-list">
-        <div><dt>新潟で生成AI研修を頼むといくらかかりますか？</dt><dd>1時間20,000円（税込）からです。内容・時間に応じてお見積りします。新潟市内への訪問は無料です。</dd></div>
-        <div><dt>何人まで受講できますか？</dt><dd>人数の上限はありません。何人でも同じ料金です。</dd></div>
+        <div><dt>新潟で生成AI研修を頼むといくらかかりますか？</dt><dd>1時間20,000円（税込）からです。内容・参加人数・開催場所に応じてお見積りします。新潟市内への訪問は無料です。</dd></div>
+        <div><dt>何人まで受講できますか？</dt><dd>人数の上限はありません。料金は1時間20,000円（税込）からで、内容・参加人数・開催場所に応じてお見積りします。</dd></div>
         <div><dt>オンラインでも受けられますか？</dt><dd>はい。料金は訪問と同じで、交通費・出張費はかかりません。</dd></div>
         <div><dt>会社の情報をAIに入れても大丈夫ですか？</dt><dd>研修の中で、入力した情報をAIに学習させない設定と、入れてよい情報の線引きを最初にお伝えします。</dd></div>
       </dl>
@@ -352,6 +375,12 @@ body{background:#f7fbf8}
         <span class="footer-nav-divider">／</span>
         <a href="ai-services.html">事業内容・料金プラン</a>
         <span class="footer-nav-divider">／</span>
+        <a href="/training.html">生成AI研修</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-advisor.html">AI顧問</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-consulting.html">生成AI導入支援</a>
+        <span class="footer-nav-divider">／</span>
         <a href="news.html">お知らせ</a>
         <span class="footer-nav-divider">／</span>
         <a href="/recruit/" target="_blank" rel="noopener">RECRUIT</a>
@@ -366,6 +395,6 @@ body{background:#f7fbf8}
     </div>
   </footer>
 
-  <script src="main.js?v=2.4"></script>
+  <script src="main.js?v=2.5"></script>
 </body>
 </html>

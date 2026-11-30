@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css?v=7.3">
-  <link rel="stylesheet" href="services.css?v=1.13">
+  <link rel="stylesheet" href="style.css?v=7.4">
+  <link rel="stylesheet" href="services.css?v=1.14">
   <style>
     /* サービス紹介ページ共通（training.html と同じ組み方） */
     .services-hero-inner { max-width: 960px; }
@@ -95,6 +95,13 @@ body{background:#f7fbf8}
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://genai-innov.com/#organization",
+        "name": "生成ＡＩイノベーション合同会社",
+        "url": "https://genai-innov.com/",
+        "logo": { "@type": "ImageObject", "url": "https://genai-innov.com/assets/logo.png" }
+      },
+      {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://genai-innov.com/" },
@@ -121,10 +128,12 @@ body{background:#f7fbf8}
       },
       {
         "@type": "WebPage",
+        "@id": "https://genai-innov.com/ai-consulting.html#webpage",
         "url": "https://genai-innov.com/ai-consulting.html",
+        "isPartOf": { "@id": "https://genai-innov.com/#website" },
         "name": "新潟の生成AI導入支援・AIコンサル",
         "inLanguage": "ja",
-        "dateModified": "2026-11-19",
+        "dateModified": "2026-11-30",
         "publisher": { "@id": "https://genai-innov.com/#organization" }
       }
     ]
@@ -144,9 +153,9 @@ body{background:#f7fbf8}
     <nav id="global-nav" class="global-nav">
       <ul>
         <li><a href="/#about">MISSION</a></li>
-        <li><a href="ai-services.html">SERVICES</a></li>
+        <li><a href="/ai-services.html">SERVICES</a></li>
         <li><a href="/#can-do">CASES</a></li>
-        <li><a href="/#news">NEWS</a></li>
+        <li><a href="/news.html">NEWS</a></li>
         <li><a href="/recruit/" target="_blank" rel="noopener">RECRUIT</a></li>
         <li><a href="/#company">COMPANY</a></li>
         <li><a href="/#contact">CONTACT</a></li>
@@ -157,14 +166,21 @@ body{background:#f7fbf8}
   <!-- ページ見出し -->
   <section class="services-hero reveal">
     <div class="services-hero-inner">
+      <nav class="breadcrumb-container" aria-label="パンくずリスト">
+        <ol class="breadcrumb-list">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="/ai-services.html">事業内容・料金プラン</a></li>
+          <li aria-current="page">生成AI導入支援・AIコンサル</li>
+        </ol>
+      </nav>
       <span class="section-tag">AI CONSULTING</span>
-      <h1>新潟の生成AI導入支援・<wbr>AIコンサル</h1>
+      <h1>新潟の<wbr>生成AI<wbr>導入支援・<wbr>AIコンサル</h1>
       <p class="tr-hero-catch">社員の方が<wbr>「自分でAIを使える」まで<wbr>伴走します。</p>
       <p class="services-intro">
         AIツールの選定から初期設定、AI利用の社内ルール整備、実際の業務を題材にした対面の伴走まで、一式でご支援します。
         <strong>125,000円（税込）〜</strong>、最低契約期間はありません。新潟市を拠点に、ご訪問での対面を基本として、ご希望があればオンラインでも対応します。
       </p>
-      <p class="page-updated">最終更新：<time datetime="2026-11-19">2026年11月19日</time></p>
+      <p class="page-updated">最終更新：<time datetime="2026-11-30">2026年11月30日</time></p>
     </div>
   </section>
 
@@ -264,6 +280,7 @@ body{background:#f7fbf8}
         <li><strong>対面での伴走レクチャー</strong>御社の実際の業務を題材に、御社の方が自分で作れるようになるまで、横で一緒に手を動かします。</li>
         <li><strong>定着したら終了</strong>御社の方だけでツールを使いこなせるようになったら、そこで終了です（目安2〜3か月）。その後は、定例の相談だけの<a href="ai-advisor.html">AI顧問</a>へお切り替えいただけます。</li>
       </ol>
+      <p class="tr-more">導入後も相談相手が欲しい方は<a href="/ai-advisor.html">新潟のAI顧問</a>で継続してご支援します。</p>
     </div>
   </section>
 
@@ -300,6 +317,13 @@ body{background:#f7fbf8}
       <h2>AIコンサルタント紹介</h2>
       <h3>中川 碧偉（なかがわ あおい）<small>　生成AIイノベーション合同会社 代表社員</small></h3>
       <p>新潟大学にて技術経営（MOT）を研究（大学院進学予定）。研究で得た知見を、新潟の企業の現場に還元することを事業の柱としています。当社は新潟県DXパートナー登録企業、新潟大学発ベンチャー（第15号）です。</p>
+      <!-- 主な経歴（個人LPから。研究の手法・結果・対象国は書かない。DERTA名義の登壇は載せない） -->
+      <p class="tr-career-title">主な経歴</p>
+      <ul class="tr-career">
+        <li><span class="tr-career-when">2026年8月</span>IEEE TEMSCON Global 2026（IEEE Technology and Engineering Management Society）で発表「Leapfrogging or Lock-in: Public-Sector AI Trajectories Under Sovereign Constraint from Asia-Pacific」</li>
+        <li><span class="tr-career-when">2025年</span>東京大学 松尾・岩沢研究室が主催する大規模言語モデル（LLM）講座を修了</li>
+        <li><span class="tr-career-when">資格</span>ITパスポート</li>
+      </ul>
       <p><a href="https://nakagawaaoi.github.io/" target="_blank" rel="noopener">プロフィール・研究業績を見る ↗</a></p>
     </div>
   </section>
@@ -339,6 +363,12 @@ body{background:#f7fbf8}
         <span class="footer-nav-divider">／</span>
         <a href="ai-services.html">事業内容・料金プラン</a>
         <span class="footer-nav-divider">／</span>
+        <a href="/training.html">生成AI研修</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-advisor.html">AI顧問</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-consulting.html">生成AI導入支援</a>
+        <span class="footer-nav-divider">／</span>
         <a href="news.html">お知らせ</a>
         <span class="footer-nav-divider">／</span>
         <a href="/recruit/" target="_blank" rel="noopener">RECRUIT</a>
@@ -353,6 +383,6 @@ body{background:#f7fbf8}
     </div>
   </footer>
 
-  <script src="main.js?v=2.4"></script>
+  <script src="main.js?v=2.5"></script>
 </body>
 </html>

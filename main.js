@@ -73,8 +73,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // [セレクタ, 動きの向き, 同じ親の中で1つずつ遅らせる間隔(ms)]
   const GROUPS = [
     // --- 共通 ---
-    ['.hero-content > *',                 'up',    90],
-    ['.hero-visual img',                  'zoom',   0],
+    // トップのファーストビュー（ヒーローの見出し・本文・ロゴ）は動かさず、最初から表示する。
+    // 読み込み直後に透明から現れると、表示速度の計測（LCP）が取れなくなるため（2026-11-30）
     ['.section-header > *',               'up',    70],
     // --- index.html ---
     ['.news-square-card',                 'up',    60],

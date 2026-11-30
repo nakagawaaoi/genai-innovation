@@ -28,8 +28,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap"></noscript>
 
-  <link rel="stylesheet" href="style.css?v=7.2">
-  <link rel="stylesheet" href="news.css?v=3.0">
+  <link rel="stylesheet" href="style.css?v=7.4">
+  <link rel="stylesheet" href="news.css?v=3.1">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-35CM0R1HLL"></script>
@@ -90,9 +90,9 @@
     <nav id="global-nav" class="global-nav">
       <ul>
         <li><a href="/#about">MISSION</a></li>
-        <li><a href="/#services">SERVICES</a></li>
+        <li><a href="/ai-services.html">SERVICES</a></li>
         <li><a href="/#can-do">CASES</a></li>
-        <li><a href="news.html" aria-current="page">NEWS</a></li>
+        <li><a href="/news.html" aria-current="page">NEWS</a></li>
         <li><a href="/recruit/" target="_blank" rel="noopener">RECRUIT</a></li>
         <li><a href="/#company">COMPANY</a></li>
         <li><a href="/#contact">CONTACT</a></li>
@@ -126,9 +126,10 @@
     </div>
 
     <div class="archive-grid" id="archive-grid">
+        <!-- 先頭カードの画像は最初の画面の主役（LCP）なので lazy にしない。並び順を変えたら、新しい先頭だけ同じ扱いにする -->
         <article class="archive-card" data-category="badge-official">
           <a href="news/niigata-u-venture.html" class="archive-card-link">
-            <div class="news-card-thumb thumb-photo"><img src="assets/venture-ceremony-640.jpg" alt="新潟大学発ベンチャー第15号 称号記授与式での記念撮影" class="news-card-img" width="320" height="213" loading="lazy"></div>
+            <div class="news-card-thumb thumb-photo"><img src="assets/venture-ceremony-640.jpg" alt="新潟大学発ベンチャー第15号 称号記授与式での記念撮影" class="news-card-img" width="320" height="213" fetchpriority="high"></div>
             <div class="archive-card-body">
               <div class="archive-card-meta">
                 <span class="news-card-badge badge-official">公的登録</span>
@@ -174,7 +175,7 @@
         <article class="archive-card" data-category="badge-official">
           <a href="news/nico-dx-partner.html" class="archive-card-link">
             <div class="news-card-thumb">
-            <img src="assets/nico-logo-960.png" alt="公益財団法人にいがた産業創造機構 NICO ロゴ" class="news-card-img" loading="lazy">
+            <img src="assets/nico-logo-960.png" alt="公益財団法人にいがた産業創造機構 NICO ロゴ" class="news-card-img" width="960" height="96" loading="lazy">
           </div>
             <div class="archive-card-body">
               <div class="archive-card-meta">
@@ -216,7 +217,7 @@
                 <time datetime="2026-09-05" class="news-card-date">2026.09.05</time>
               </div>
               <h2 class="archive-card-title">「AI顧問 / AIコンサルタント」と「生成AIツール導入支援」の提供を開始しました</h2>
-              <p class="archive-card-excerpt">2026年9月5日、月額30,000円のAI顧問と、10時間50,000円〜の生成AIツール導入支援の提供を開始しました。判断と定着の両面を支援します。</p>
+              <p class="archive-card-excerpt">2026年9月5日、AI顧問と生成AIツール導入支援の提供を開始しました。判断と定着の両面を支援します（内容・料金は当時のものです）。</p>
               <span class="archive-card-more">詳細を読む <span aria-hidden="true">→</span></span>
             </div>
           </a>
@@ -256,6 +257,12 @@
         <span class="footer-nav-divider">／</span>
         <a href="ai-services.html">事業内容・料金プラン</a>
         <span class="footer-nav-divider">／</span>
+        <a href="/training.html">生成AI研修</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-advisor.html">AI顧問</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-consulting.html">生成AI導入支援</a>
+        <span class="footer-nav-divider">／</span>
         <a href="news.html">お知らせ</a>
         <span class="footer-nav-divider">／</span>
         <a href="/recruit/" target="_blank" rel="noopener">RECRUIT</a>
@@ -270,6 +277,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=2.3"></script>
+  <script src="main.js?v=2.5"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>新潟のAI顧問｜生成AIの相談相手を月30,000円｜生成AIイノベーション合同会社</title>
+  <title>新潟のAI顧問｜月30,000円の生成AI相談｜生成AIイノベーション合同会社</title>
   <meta name="description" content="新潟のAI顧問。「いま何のAIを使うべきか」「これは自社でやるべきか」の判断を、定例ミーティングで毎月一緒に更新します。月30,000円（税込、12か月一括は300,000円）、初月60分×2回・以降は月1回60分。最低契約期間なし、オンライン可。">
   <link rel="canonical" href="https://genai-innov.com/ai-advisor.html">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -11,7 +11,7 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="生成AIイノベーション合同会社">
-  <meta property="og:title" content="新潟のAI顧問｜生成AIの相談相手を月30,000円｜生成AIイノベーション合同会社">
+  <meta property="og:title" content="新潟のAI顧問｜月30,000円の生成AI相談｜生成AIイノベーション合同会社">
   <meta property="og:description" content="「いま何のAIを使うべきか」を、毎月一緒に判断します。月30,000円（税込、12か月一括は300,000円）。最低契約期間なし、ご訪問・オンラインのどちらでも。">
   <meta property="og:url" content="https://genai-innov.com/ai-advisor.html">
   <meta property="og:image" content="https://genai-innov.com/assets/logo.png">
@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css?v=7.3">
-  <link rel="stylesheet" href="services.css?v=1.13">
+  <link rel="stylesheet" href="style.css?v=7.4">
+  <link rel="stylesheet" href="services.css?v=1.14">
   <style>
     /* サービス紹介ページ共通（training.html と同じ組み方） */
     .services-hero-inner { max-width: 960px; }
@@ -94,6 +94,13 @@ body{background:#f7fbf8}
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://genai-innov.com/#organization",
+        "name": "生成ＡＩイノベーション合同会社",
+        "url": "https://genai-innov.com/",
+        "logo": { "@type": "ImageObject", "url": "https://genai-innov.com/assets/logo.png" }
+      },
+      {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://genai-innov.com/" },
@@ -123,10 +130,12 @@ body{background:#f7fbf8}
       },
       {
         "@type": "WebPage",
+        "@id": "https://genai-innov.com/ai-advisor.html#webpage",
         "url": "https://genai-innov.com/ai-advisor.html",
+        "isPartOf": { "@id": "https://genai-innov.com/#website" },
         "name": "新潟のAI顧問",
         "inLanguage": "ja",
-        "dateModified": "2026-11-19",
+        "dateModified": "2026-11-30",
         "publisher": { "@id": "https://genai-innov.com/#organization" }
       }
     ]
@@ -146,9 +155,9 @@ body{background:#f7fbf8}
     <nav id="global-nav" class="global-nav">
       <ul>
         <li><a href="/#about">MISSION</a></li>
-        <li><a href="ai-services.html">SERVICES</a></li>
+        <li><a href="/ai-services.html">SERVICES</a></li>
         <li><a href="/#can-do">CASES</a></li>
-        <li><a href="/#news">NEWS</a></li>
+        <li><a href="/news.html">NEWS</a></li>
         <li><a href="/recruit/" target="_blank" rel="noopener">RECRUIT</a></li>
         <li><a href="/#company">COMPANY</a></li>
         <li><a href="/#contact">CONTACT</a></li>
@@ -159,6 +168,13 @@ body{background:#f7fbf8}
   <!-- ページ見出し -->
   <section class="services-hero reveal">
     <div class="services-hero-inner">
+      <nav class="breadcrumb-container" aria-label="パンくずリスト">
+        <ol class="breadcrumb-list">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="/ai-services.html">事業内容・料金プラン</a></li>
+          <li aria-current="page">AI顧問</li>
+        </ol>
+      </nav>
       <span class="section-tag">AI ADVISOR</span>
       <h1>新潟のAI顧問</h1>
       <p class="tr-hero-catch">「いま何のAIを使うべきか」を、<wbr>毎月一緒に判断します。</p>
@@ -166,7 +182,7 @@ body{background:#f7fbf8}
         AIは進み方が速く、「いま何を使うべきか」「これは自社でやるべきか」の判断が毎月変わります。その判断を、社外の人間として一緒に更新していく役割です。
         <strong>月30,000円（税込）</strong>（12か月一括なら300,000円）。ご訪問での対面が基本ですが、オンラインでも同じ内容で承ります。
       </p>
-      <p class="page-updated">最終更新：<time datetime="2026-11-19">2026年11月19日</time></p>
+      <p class="page-updated">最終更新：<time datetime="2026-11-30">2026年11月30日</time></p>
     </div>
   </section>
 
@@ -240,6 +256,7 @@ body{background:#f7fbf8}
       <span class="section-tag">WHICH ONE</span>
       <h2>AI顧問と生成AI導入支援の違い</h2>
       <p class="tr-lead">違うのは、<strong>私が手を動かすかどうか</strong>——実質この1点です。AI顧問は定例ミーティングでの<strong>助言だけ</strong>で、作業は含みません。生成AI導入支援（125,000円〜、税込）は、ツールの選定・初期設定・社内ルール整備・対面レクチャーまで一式で、<strong>御社の方が自分で作れるようになるまで、横で一緒に手を動かします</strong>。</p>
+      <p class="tr-lead">社内全体に広げたいときは<a href="/training.html">新潟の生成AI研修</a>もご利用いただけます。</p>
       <p><a href="ai-consulting.html">生成AI導入支援を詳しく見る →</a>　<a href="ai-services.html#compare">比較表を見る →</a></p>
     </div>
   </section>
@@ -264,6 +281,13 @@ body{background:#f7fbf8}
       <h2>AI顧問の紹介</h2>
       <h3>中川 碧偉（なかがわ あおい）<small>　生成AIイノベーション合同会社 代表社員</small></h3>
       <p>新潟大学にて技術経営（MOT）を研究（大学院進学予定）。研究で得た知見を、新潟の企業の現場に還元することを事業の柱としています。当社は新潟県DXパートナー登録企業、新潟大学発ベンチャー（第15号）です。</p>
+      <!-- 主な経歴（個人LPから。研究の手法・結果・対象国は書かない。DERTA名義の登壇は載せない） -->
+      <p class="tr-career-title">主な経歴</p>
+      <ul class="tr-career">
+        <li><span class="tr-career-when">2026年8月</span>IEEE TEMSCON Global 2026（IEEE Technology and Engineering Management Society）で発表「Leapfrogging or Lock-in: Public-Sector AI Trajectories Under Sovereign Constraint from Asia-Pacific」</li>
+        <li><span class="tr-career-when">2025年</span>東京大学 松尾・岩沢研究室が主催する大規模言語モデル（LLM）講座を修了</li>
+        <li><span class="tr-career-when">資格</span>ITパスポート</li>
+      </ul>
       <p><a href="https://nakagawaaoi.github.io/" target="_blank" rel="noopener">プロフィール・研究業績を見る ↗</a></p>
     </div>
   </section>
@@ -303,6 +327,12 @@ body{background:#f7fbf8}
         <span class="footer-nav-divider">／</span>
         <a href="ai-services.html">事業内容・料金プラン</a>
         <span class="footer-nav-divider">／</span>
+        <a href="/training.html">生成AI研修</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-advisor.html">AI顧問</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-consulting.html">生成AI導入支援</a>
+        <span class="footer-nav-divider">／</span>
         <a href="news.html">お知らせ</a>
         <span class="footer-nav-divider">／</span>
         <a href="/recruit/" target="_blank" rel="noopener">RECRUIT</a>
@@ -317,6 +347,6 @@ body{background:#f7fbf8}
     </div>
   </footer>
 
-  <script src="main.js?v=2.4"></script>
+  <script src="main.js?v=2.5"></script>
 </body>
 </html>

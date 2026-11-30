@@ -550,6 +550,16 @@
   white-space: nowrap;
 }
 
+/* 見た目はそのままで、押せる範囲（タップ領域）だけを上下左右に広げる（スマホで押しやすく） */
+.price-mark {
+  position: relative;
+}
+.price-mark::after {
+  content: '';
+  position: absolute;
+  inset: -9px -6px;
+}
+
 .price-mark:hover,
 .price-mark:focus-visible {
   color: var(--green-deep, #0a4a31);
@@ -993,3 +1003,41 @@ ol.sort-list li::before {
 }
 .service-more-close:hover { border-color: var(--green-dark); background: rgba(0, 195, 98, 0.06); }
 .service-more-close:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
+
+/* 料金の共通事項の末尾：インボイスの注記 */
+.price-common-invoice {
+  margin: var(--sp-2, 16px) 0 0;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: var(--ink-2, #475569);
+}
+
+/* 講師・顧問紹介の「主な経歴」（training / ai-consulting / ai-advisor 共通） */
+.tr-career-title {
+  margin: 20px 0 8px;
+  font-weight: 700;
+  color: var(--green-deep, #0a4a31);
+}
+.tr-career {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.tr-career li {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: 12px;
+  line-height: 1.8;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.tr-career-when {
+  color: var(--ink-2, #475569);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .tr-career li { grid-template-columns: 1fr; gap: 0; }
+}

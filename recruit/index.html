@@ -6,7 +6,8 @@
   <title>採用情報（RECRUIT）｜生成AIイノベーション合同会社</title>
   <meta name="description" content="生成AIイノベーション合同会社の採用情報。従業員はすべて生成AIを採用しております。人間の採用・雇用予定はありません。">
   <link rel="canonical" href="https://genai-innov.com/recruit/">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <!-- 本文が2行だけのページなので検索結果には出さない（リンクはたどってよい）。2026-11-30 -->
+  <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#0a4a31">
 
   <!-- OGP / SNSシェア用 -->
@@ -29,7 +30,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap"></noscript>
 
-  <link rel="stylesheet" href="/style.css?v=7.3">
+  <link rel="stylesheet" href="/style.css?v=7.4">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-35CM0R1HLL"></script>
@@ -124,9 +125,9 @@
     <nav id="global-nav" class="global-nav">
       <ul>
         <li><a href="/#about">MISSION</a></li>
-        <li><a href="/#services">SERVICES</a></li>
+        <li><a href="/ai-services.html">SERVICES</a></li>
         <li><a href="/#can-do">CASES</a></li>
-        <li><a href="/#news">NEWS</a></li>
+        <li><a href="/news.html">NEWS</a></li>
         <li><a href="/recruit/" aria-current="page">RECRUIT</a></li>
         <li><a href="/#company">COMPANY</a></li>
         <li><a href="/#contact">CONTACT</a></li>
@@ -136,6 +137,12 @@
 
   <main class="recruit-main">
     <div class="recruit-inner">
+      <nav class="breadcrumb-container" aria-label="パンくずリスト">
+        <ol class="breadcrumb-list">
+          <li><a href="/">ホーム</a></li>
+          <li aria-current="page">採用情報</li>
+        </ol>
+      </nav>
       <span class="section-tag">RECRUIT</span>
       <h1 class="recruit-message">
         <span>従業員はすべて生成AIを</span><span>採用しております。</span><br>
@@ -157,6 +164,12 @@
         <span class="footer-nav-divider">／</span>
         <a href="/ai-services.html">事業内容・料金プラン</a>
         <span class="footer-nav-divider">／</span>
+        <a href="/training.html">生成AI研修</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-advisor.html">AI顧問</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-consulting.html">生成AI導入支援</a>
+        <span class="footer-nav-divider">／</span>
         <a href="/news.html">お知らせ</a>
         <span class="footer-nav-divider">／</span>
         <a href="/recruit/">RECRUIT</a>
@@ -171,6 +184,6 @@
     </div>
   </footer>
 
-  <script src="/main.js?v=2.4"></script>
+  <script src="/main.js?v=2.5"></script>
 </body>
 </html>

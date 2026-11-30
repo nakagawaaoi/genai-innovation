@@ -33,8 +33,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap"></noscript>
 
-  <link rel="stylesheet" href="style.css?v=7.3">
-  <link rel="stylesheet" href="/chat-demo.css?v=public2">
+  <link rel="stylesheet" href="style.css?v=7.4">
+  <link rel="preload" as="style" href="/chat-demo.css?v=public3" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/chat-demo.css?v=public3"></noscript>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-35CM0R1HLL"></script>
@@ -66,10 +67,12 @@
         "foundingDate": "2026-07-15",
         "founder": {
           "@type": "Person",
+          "@id": "https://genai-innov.com/#founder",
           "name": "中川 碧偉",
           "jobTitle": "代表社員",
+          "image": "https://genai-innov.com/assets/founder.jpg",
           "url": "https://nakagawaaoi.github.io/",
-          "sameAs": ["https://www.facebook.com/profile.php?id=61565423429201"]
+          "sameAs": ["https://nakagawaaoi.github.io/", "https://www.facebook.com/profile.php?id=61565423429201"]
         },
         "address": {
           "@type": "PostalAddress",
@@ -96,7 +99,7 @@
           "name": "事業内容",
           "itemListElement": [
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "生成AI研修・セミナー", "description": "御社の実際の業務を題材にした、生成AIの実践研修・セミナー。" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI顧問 / AIコンサルタント", "description": "初月は60分×2回、2か月目以降は毎月1回60分の定例で、AI活用の相談先になる顧問サービス。" }, "price": "30000", "priceCurrency": "JPY" },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI顧問", "description": "初月は60分×2回、2か月目以降は毎月1回60分の定例で、AI活用の相談先になる顧問サービス。" }, "price": "30000", "priceCurrency": "JPY" },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "生成AIツール導入支援", "description": "ツール選定から現場で使える状態になるまでを伴走する導入支援。" }, "price": "125000", "priceCurrency": "JPY" },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AX（AIトランスフォーメーション）コンサルティング", "description": "業務プロセスをAI前提で組み直すコンサルティング。" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "フォワードデプロイドエンジニア（FDE）", "description": "現場に入り込み、手を動かして仕組みを作るエンジニアリング支援。" } },
@@ -140,7 +143,7 @@
         "isPartOf": { "@id": "https://genai-innov.com/#website" },
         "about": { "@id": "https://genai-innov.com/#organization" },
         "inLanguage": "ja",
-        "dateModified": "2026-11-19"
+        "dateModified": "2026-11-30"
       }
     ]
   }
@@ -161,9 +164,9 @@
     <nav id="global-nav" class="global-nav">
       <ul>
         <li><a href="#about">MISSION</a></li>
-        <li><a href="#services">SERVICES</a></li>
+        <li><a href="/ai-services.html">SERVICES</a></li>
         <li><a href="#can-do">CASES</a></li>
-        <li><a href="#news">NEWS</a></li>
+        <li><a href="/news.html">NEWS</a></li>
         <li><a href="recruit/" target="_blank" rel="noopener">RECRUIT</a></li>
         <li><a href="#company">COMPANY</a></li>
         <li><a href="#contact">CONTACT</a></li>
@@ -195,7 +198,8 @@
     </div>
 
     <div class="hero-visual">
-      <img src="assets/logo-800.png" alt="生成AIイノベーション合同会社 公式ロゴグラフィック" width="800" height="800" fetchpriority="high">
+      <!-- スマホ・タブレットは150px、PCは最大400px表示。表示に見合う大きさの画像を選ばせる -->
+      <img src="assets/logo-800.png" srcset="assets/logo-300.png 300w, assets/logo-400.png 400w, assets/logo-800.png 800w" sizes="(max-width: 1024px) 150px, 400px" alt="生成AIイノベーション合同会社 公式ロゴグラフィック" width="800" height="800" fetchpriority="high">
     </div>
   </section>
 
@@ -206,7 +210,8 @@
       <h2 class="section-title">1分半でわかる、生成AIイノベーション</h2>
     </div>
     <div class="movie-frame">
-      <video controls playsinline preload="metadata" poster="assets/video/intro-poster.jpg" width="1920" height="1080">
+      <!-- 再生ボタンを押すまで動画は読まない（ポスター画像は表示される） -->
+      <video controls playsinline preload="none" poster="assets/video/intro-poster.jpg" width="1920" height="1080">
         <source src="assets/video/intro.mp4" type="video/mp4">
         お使いのブラウザでは動画を再生できません。
       </video>
@@ -306,7 +311,7 @@
       <div class="service-item">
         <span class="service-num">02</span>
         <div class="service-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h11a1.5 1.5 0 0 1 1.5 1.5v4.5A1.5 1.5 0 0 1 14 13H8l-3.5 2.5V13H3a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 3 5.5z"/><path d="M18 9h3a1.5 1.5 0 0 1 1.5 1.5V15a1.5 1.5 0 0 1-1.5 1.5h-1v2.5L17 16.5h-2.5"/></svg></div>
-        <h3>AI顧問 / AIコンサルタント</h3>
+        <h3>AI顧問</h3>
         <p>「いま何を使うべきか」「これは自社でやるべきか」。毎月変わるその判断を、社外の人間として一緒に更新していきます。<strong>手を動かす作業は含みません。</strong>まずは相談相手が欲しい、という段階の方へ。</p>
         <a href="ai-advisor.html" class="service-link">AI顧問の詳細・料金 <span aria-hidden="true">→</span></a>
       </div>
@@ -471,7 +476,7 @@
             <time datetime="2026-09-07" class="news-card-date">2026.09.07</time>
           </div>
           <div class="news-card-thumb">
-            <img src="assets/nico-logo-960.png" alt="公益財団法人にいがた産業創造機構 NICO ロゴ" class="news-card-img" loading="lazy">
+            <img src="assets/nico-logo-960.png" alt="公益財団法人にいがた産業創造機構 NICO ロゴ" class="news-card-img" width="960" height="96" loading="lazy">
           </div>
           <div class="news-card-content">
             <h3 class="news-card-title">
@@ -528,12 +533,17 @@
           <td>新潟県新潟市江南区</td>
         </tr>
         <tr>
-          <th>主な事業内容</th>
+          <th>事業内容（定款の目的）</th>
           <td>
-            <span class="biz-item">1. AI/ITを活用したコンサルティング・仲介業務</span>
-            <span class="biz-item">2. ソフトウェア・ハードウェアの企画・研究・開発・販売</span>
-            <span class="biz-item">3. 学術出版物の発行および経営コンサルティング</span>
-            <span class="biz-item">4. Webサイト・ECサイトの企画・制作・運営管理</span>
+            <!-- 定款 第2条・登記簿の「目的」と同じ文言（2026-11-30 照合） -->
+            <ol class="biz-list">
+              <li>生成ＡＩ（人工知能）等の先端技術を用いたイノベーション創出支援業務及びガバナンスに関するコンサルティング</li>
+              <li>産学官連携によるＭＯＴ（技術経営）に関するマネジメント及び共同研究開発並びにそれらの受託業務</li>
+              <li>データ分析及びＩＴ（情報技術）を活用した業務プロセスの効率化のためのＡＸ（エーアイトランスフォーメーション）、ＤＸ（デジタルトランスフォーメーション）の導入支援並びに実装業務</li>
+              <li>コンピュータソフトウェア、ウェブサイト及びウェブアプリケーション等の企画、開発、制作並びに運営管理業務</li>
+              <li>学術、技術に関する情報の提供及びセミナーの企画運営並びに出版物の発行業務</li>
+              <li>前各号に附帯関連する一切の事業</li>
+            </ol>
           </td>
         </tr>
         <tr>
@@ -587,7 +597,7 @@
     <div class="section-header">
       <span class="section-tag">FAQ</span>
       <h2 class="section-title">よくあるご質問</h2>
-      <p class="page-updated">最終更新：<time datetime="2026-10-28">2026年10月28日</time></p>
+      <p class="page-updated">最終更新：<time datetime="2026-11-30">2026年11月30日</time></p>
     </div>
     <div class="faq-top">
       <details class="faq-item">
@@ -671,6 +681,12 @@
       <div class="footer-nav">
         <a href="ai-services.html">事業内容・料金プラン</a>
         <span class="footer-nav-divider">／</span>
+        <a href="/training.html">生成AI研修</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-advisor.html">AI顧問</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-consulting.html">生成AI導入支援</a>
+        <span class="footer-nav-divider">／</span>
         <a href="news.html">お知らせ</a>
         <span class="footer-nav-divider">／</span>
         <a href="recruit/" target="_blank" rel="noopener">RECRUIT</a>
@@ -685,7 +701,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=2.4"></script>
+  <script src="main.js?v=2.5"></script>
   <script src="/chat-api-client.js?v=public4" defer></script>
   <script src="/chat-challenge.js?v=public1" defer></script>
   <script src="/chat-demo.js?v=public3" defer></script>

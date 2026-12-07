@@ -662,6 +662,11 @@ a.pager-link:hover .pager-title {
   border-radius: 6px;
 }
 
+/* 本文中の写真（関係する段落の直後に1枚ずつ、本文幅いっぱいで置く） */
+.case-photo.case-photo-inline {
+  margin: 24px 0 0;
+}
+
 .case-photo figcaption {
   margin-top: 10px;
   font-size: 0.82rem;

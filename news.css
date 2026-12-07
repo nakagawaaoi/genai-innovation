@@ -13,16 +13,17 @@
 }
 
 .news-main {
+  /* 左右の余白は画面幅に合わせて20〜40pxで伸び縮みし、本文は最大760pxまで広がる */
+  --news-gutter: clamp(20px, 5vw, 40px);
   flex: 1;
-  padding: 112px 5% 80px;
-  max-width: 720px;
+  padding: 112px 0 80px;
+  width: min(calc(100% - var(--news-gutter) * 2), 760px);
   margin: 0 auto;
-  width: 100%;
 }
 
 .news-main.news-index-main,
 .news-main:has(.archive-grid) {
-  max-width: 1040px;
+  width: min(calc(100% - var(--news-gutter) * 2), 1040px);
 }
 
 /* パンくずリスト */
@@ -970,7 +971,7 @@ a.pager-link:hover .pager-title {
 
 @media (max-width: 768px) {
   .news-main {
-    padding: 88px 5% 56px;
+    padding: 88px 0 56px;
   }
 
   .breadcrumb-container {

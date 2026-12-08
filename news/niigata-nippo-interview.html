@@ -24,8 +24,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap"></noscript>
-  <link rel="stylesheet" href="../style.css?v=7.5">
+  <link rel="stylesheet" href="../style.css?v=7.6">
   <link rel="stylesheet" href="../news.css?v=3.5">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-35CM0R1HLL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-35CM0R1HLL');
+  </script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,7 +71,7 @@
     </a>
     <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="global-nav"><span></span><span></span><span></span></button>
     <nav id="global-nav" class="global-nav"><ul>
-      <li><a href="/#about">MISSION</a></li><li><a href="/ai-services.html">SERVICES</a></li><li><a href="/#can-do">CASES</a></li><li><a href="/news.html" aria-current="page">NEWS</a></li><li><a href="/recruit/" target="_blank" rel="noopener">RECRUIT</a></li><li><a href="/#company">COMPANY</a></li><li><a href="/#contact">CONTACT</a></li>
+      <li><a href="/#about">MISSION<span class="nav-ja">私たちの理念</span></a></li><li><a href="/ai-services.html">SERVICES<span class="nav-ja">サービス・料金</span></a></li><li><a href="/#can-do">CASES<span class="nav-ja">AIでできること</span></a></li><li><a href="/news.html" aria-current="page">NEWS<span class="nav-ja">お知らせ</span></a></li><li><a href="/recruit/" target="_blank" rel="noopener">RECRUIT<span class="nav-ja">採用情報</span></a></li><li><a href="/#company">COMPANY<span class="nav-ja">会社概要</span></a></li><li><a href="/#contact">CONTACT<span class="nav-ja">お問い合わせ</span></a></li>
     </ul></nav>
   </header>
   <main class="news-main">
@@ -82,14 +92,45 @@
           <div class="external-link-wrap"><a href="https://x.com/niigata_nippo/status/2127613808294432862" target="_blank" rel="noopener" class="external-link">新潟日報の公式Xを見る <span aria-hidden="true">↗</span></a></div>
         </section>
       </div>
+
+        <section class="content-section cta-box">
+          <h2>生成AIの活用に関するご相談・お問い合わせ</h2>
+          <p>
+            「まずは何ができるのか話を聞いてみたい」「うちの業務でもAIが使えるか診断してほしい」といった段階でも構いません。初回のご相談は無料ですので、ぜひお気軽にお問い合わせください。
+          </p>
+          <div class="cta-actions">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfgNUXql9Me-crDKbGJ3L68eyeiVJFwcVGgQX_z7M7u6c6Dhw/viewform?usp=dialog" target="_blank" rel="noopener" class="btn btn-primary btn-large">お問い合わせフォームを開く</a>
+            <a href="../ai-services.html" class="btn btn-secondary">事業内容・料金プランを見る</a>
+          </div>
+        </section>
     </article>
     <nav class="article-pager" aria-label="記事の移動"><a href="../news.html" class="pager-index">お知らせ一覧へ</a></nav>
   </main>
   <footer><div class="footer-content">
     <a href="/" class="logo-container"><img src="../assets/logo-96.png" alt="生成AIイノベーション合同会社 ロゴ" class="logo-img" width="32" height="32" loading="lazy"><span class="logo-text">GenAI<span>Innovation</span></span></a>
     <p class="footer-tagline">新潟から、AIによる社会イノベーションを切り拓く。</p>
-    <div class="footer-nav"><a href="/">トップページ</a><span class="footer-nav-divider">／</span><a href="../ai-services.html">事業内容・料金プラン</a><span class="footer-nav-divider">／</span><a href="../news.html">お知らせ</a><span class="footer-nav-divider">／</span><a href="/#contact">お問い合わせ</a></div>
+    <div class="footer-nav">
+        <a href="/">トップページ</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="../ai-services.html">事業内容・料金プラン</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/training.html">生成AI研修</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-advisor.html">AI顧問</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/ai-consulting.html">生成AI導入支援</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="../news.html">お知らせ</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/recruit/" target="_blank" rel="noopener">RECRUIT</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="../privacy.html">プライバシーポリシー</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/tokushoho.html">特定商取引法に基づく表記</a>
+        <span class="footer-nav-divider">／</span>
+        <a href="/#contact">お問い合わせ</a>
+      </div>
   </div><div class="footer-copyright">&copy; <span id="copyright-year">2026</span> 生成ＡＩイノベーション合同会社. All Rights Reserved.</div></footer>
-  <script src="../main.js?v=2.5"></script>
+  <script src="../main.js?v=2.6"></script>
 </body>
 </html>

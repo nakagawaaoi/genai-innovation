@@ -28,25 +28,46 @@ window.addEventListener('scroll', () => {
   siteHeader.classList.toggle('is-scrolled', window.scrollY > 50);
 });
 
-// スマホ用ハンバーガーメニューの開閉（index.html のみ。services.html にはボタンが無いので何もしない）
+// 開閉式メニュー（1000px以下。ボタンの無いページでは何もしない）
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('header');
   const toggle = document.querySelector('.nav-toggle');
   if (!header || !toggle) return;
 
-  toggle.addEventListener('click', () => {
-    const isOpen = header.classList.toggle('nav-open');
+  const setOpen = (isOpen) => {
+    header.classList.toggle('nav-open', isOpen);
+    document.body.classList.toggle('nav-is-open', isOpen); // 開いている間は右下の「AI相談」ボタンを隠す
     toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     toggle.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+  };
+
+  toggle.addEventListener('click', () => {
+    setOpen(!header.classList.contains('nav-open'));
   });
 
   // メニュー内のリンクを押したら閉じる（アンカー移動後にメニューが被ったままにならないように）
   header.querySelectorAll('.global-nav a').forEach((link) => {
-    link.addEventListener('click', () => {
-      header.classList.remove('nav-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'メニューを開く');
-    });
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  // Esc キーで閉じて、フォーカスをボタンに戻す
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('nav-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  // メニューの外（暗くした本文など）を押したら閉じる
+  document.addEventListener('click', (e) => {
+    if (!header.classList.contains('nav-open')) return;
+    if (e.target.closest('.global-nav, .nav-toggle')) return;
+    setOpen(false);
+  });
+
+  // 開いたまま横並びの幅に広げたら、閉じた状態に戻す
+  window.matchMedia('(min-width: 1001px)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
   });
 });
 

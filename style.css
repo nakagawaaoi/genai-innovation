@@ -1148,10 +1148,14 @@ footer {
 /* =========================================
    開閉式のナビ
    会社名とナビ7項目の横並びに必要な幅を下回る前に切り替える。
+   Webフォント（Outfit）が読み込めず幅の広い予備の書体で表示されたり、
+   Windows のスクロールバーで幅が減ったりしても右端が欠けないよう、
+   1000px 以下で切り替える（900px だと 950px 前後で CONTACT が欠けた。2026-12-08）。
+   1024px（iPad 横向き）以上は横並びのまま。
    services.html のヘッダー（戻るボタンだけの nav）には影響しないよう
    .global-nav / .nav-toggle に限定して指定する。
    ========================================= */
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .nav-toggle {
     display: flex;
     flex-direction: column;
@@ -1195,15 +1199,93 @@ footer {
   header.nav-open .global-nav {
     display: block;
   }
+  /* 開いたメニュー：1項目＝横幅いっぱいの1行。左端は社名ロゴにそろえ、右端に矢印 */
+  header.nav-open .global-nav {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: var(--paper);
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+    animation: navDrop 0.2s ease both;
+  }
+  /* メニューの後ろの本文を暗くする（押すと閉じる。main.js） */
+  header.nav-open::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.35);
+    z-index: -1;
+  }
   .global-nav ul {
     flex-direction: column;
     gap: 0;
-    padding: 6px 4% 10px;
+    padding: 4px 5% 16px;
+  }
+  .global-nav li + li {
+    border-top: 1px solid var(--line);
   }
   .global-nav a {
-    display: block;
-    padding: 12px 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 40px 14px 0;
     border-bottom: none;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .global-nav .nav-ja {
+    display: block;
+    font-family: var(--font-jp);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink-2);
+  }
+  .global-nav a::after {
+    content: '';
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--green-dark);
+    border-right: 2px solid var(--green-dark);
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .global-nav a:hover,
+  .global-nav a[aria-current="page"] {
+    color: var(--green-dark);
+  }
+}
+
+/* メニューを開いている間は、右下の「AI相談」ボタンがメニューに重ならないよう隠す */
+body.nav-is-open .chat-launcher {
+  visibility: hidden;
+}
+
+/* 横並びのナビでは日本語の補足を出さない */
+.nav-ja {
+  display: none;
+}
+
+@keyframes navDrop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 768px) {
+  .global-nav ul {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+  header.nav-open .global-nav {
+    max-height: calc(100vh - 56px);
+    max-height: calc(100dvh - 56px);
   }
 }
 
@@ -1241,7 +1323,8 @@ footer {
   html {
     scroll-behavior: auto;
   }
-  .reveal.active {
+  .reveal.active,
+  header.nav-open .global-nav {
     animation: none;
   }
   * {

@@ -27,14 +27,35 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
+  <!-- 初期画面のスタイルとロゴを外部フォントより先に取得 -->
+  <link rel="stylesheet" href="style.css?v=7.6">
+  <link rel="preload" as="image" imagesrcset="assets/logo-300.png 300w, assets/logo-400.png 400w, assets/logo-800.png 800w" imagesizes="(max-width: 768px) 150px, (max-width: 1024px) min(26.6vw, 300px), min(26.752vw, 400px)" fetchpriority="high">
+  <style>
+    /* 波を1周期分延ばして移動し、毎フレームの背景の再描画を避ける。 */
+    .hero-visual::before {
+      --wave-period: 520px;
+      right: calc(-10% - var(--wave-period));
+      animation: hero-wave 30s linear infinite;
+    }
+    @media (max-width: 768px) {
+      .hero-visual::before { --wave-period: 420px; }
+    }
+    @keyframes hero-wave {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(-1 * var(--wave-period))); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-visual::before { animation: none; }
+    }
+  </style>
+
   <!-- フォント（@importより高速なlink方式） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" fetchpriority="low" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap"></noscript>
 
-  <link rel="stylesheet" href="style.css?v=7.6">
-  <link rel="preload" as="style" href="/chat-demo.css?v=public3" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" fetchpriority="low" href="/chat-demo.css?v=public3" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/chat-demo.css?v=public3"></noscript>
 
   <!-- Google tag (gtag.js) -->
@@ -212,8 +233,8 @@
     </div>
 
     <div class="hero-visual">
-      <!-- スマホ・タブレットは150px、PCは最大400px表示。表示に見合う大きさの画像を選ばせる -->
-      <img src="assets/logo-800.png" srcset="assets/logo-300.png 300w, assets/logo-400.png 400w, assets/logo-800.png 800w" sizes="(max-width: 1024px) 150px, 400px" alt="生成AIイノベーション合同会社 公式ロゴグラフィック" width="800" height="800" fetchpriority="high">
+      <!-- 先読みと候補をそろえ、スマホ150px、タブレット最大300px、PC最大400pxに対応 -->
+      <img src="assets/logo-800.png" srcset="assets/logo-300.png 300w, assets/logo-400.png 400w, assets/logo-800.png 800w" sizes="(max-width: 768px) 150px, (max-width: 1024px) min(26.6vw, 300px), min(26.752vw, 400px)" alt="生成AIイノベーション合同会社 公式ロゴグラフィック" width="800" height="800" fetchpriority="high">
     </div>
   </section>
 
@@ -225,7 +246,7 @@
     </div>
     <div class="movie-frame">
       <!-- 再生ボタンを押すまで動画は読まない（ポスター画像は表示される） -->
-      <video controls playsinline preload="none" poster="assets/video/intro-poster.jpg" width="1920" height="1080">
+      <video controls playsinline loading="lazy" preload="none" poster="assets/video/intro-poster.jpg" width="1920" height="1080">
         <source src="assets/video/intro.mp4" type="video/mp4">
         お使いのブラウザでは動画を再生できません。
       </video>
@@ -692,7 +713,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=2.6"></script>
+  <script src="main.js?v=2.6" defer></script>
   <script src="/chat-api-client.js?v=public4" defer></script>
   <script src="/chat-challenge.js?v=public1" defer></script>
   <script src="/chat-demo.js?v=public3" defer></script>

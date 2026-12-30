@@ -12,7 +12,7 @@ jobs:
   publish:
     if: github.repository == 'nakagawaaoi/genai-innovation' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - id: window
         shell: bash
@@ -28,6 +28,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: main
+          fetch-depth: 0
       - if: steps.window.outputs.ready == 'yes'
         shell: bash
         env:
@@ -38,7 +39,8 @@ jobs:
           patch="$RUNNER_TEMP/site.patch"
           printf '%s' "$UPDATE" | base64 -d | gzip -dc > "$patch"
           echo "5364f8da788369190a41892be76e33508840d21dc2fe92280c460c19a10aa69f  $patch" | sha256sum -c -
-          if ! git apply --reverse --check "$patch" 2>/dev/null; then
+          post=$(git log -1 --format=%H --fixed-strings --grep='Scheduled addition 2027-01-01')
+          if [[ -z "$post" ]] && ! git apply --reverse --check "$patch" 2>/dev/null; then
             git apply --index "$patch"
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -46,6 +48,64 @@ jobs:
             test "$(date -u +%Y%m%d%H%M)" -ge 202612311500
             git push origin HEAD:main
           fi
+          api="repos/$GITHUB_REPOSITORY/pages/builds"
+          current=$(git rev-parse HEAD)
+          status() { gh api "$api/latest" --jq '.commit + ":" + .status'; }
+          if [[ "$(status)" == "$current:built" ]]; then exit 0; fi
+          gh api -X POST "$api" --silent
+          for attempt in {1..36}; do
+            sleep 10
+            if [[ "$(status)" == "$current:built" ]]; then exit 0; fi
+          done
+          exit 1
+      - if: steps.window.outputs.ready == 'yes'
+        shell: bash
+        env:
+          P0: ${{ secrets.SITE_20270101_DATA_00 }}
+        run: |
+          printf '%s' "$P0" > "$RUNNER_TEMP/DATA.b64"
+      - if: steps.window.outputs.ready == 'yes'
+        shell: bash
+        env:
+          P0: ${{ secrets.SITE_20270101_MEDIA_00 }}
+          P1: ${{ secrets.SITE_20270101_MEDIA_01 }}
+          P2: ${{ secrets.SITE_20270101_MEDIA_02 }}
+          P3: ${{ secrets.SITE_20270101_MEDIA_03 }}
+        run: |
+          printf '%s' "$P0" "$P1" "$P2" "$P3" > "$RUNNER_TEMP/MEDIA.b64"
+      - if: steps.window.outputs.ready == 'yes'
+        shell: bash
+        env:
+          P4: ${{ secrets.SITE_20270101_MEDIA_04 }}
+          P5: ${{ secrets.SITE_20270101_MEDIA_05 }}
+          P6: ${{ secrets.SITE_20270101_MEDIA_06 }}
+          P7: ${{ secrets.SITE_20270101_MEDIA_07 }}
+        run: |
+          printf '%s' "$P4" "$P5" "$P6" "$P7" >> "$RUNNER_TEMP/MEDIA.b64"
+      - if: steps.window.outputs.ready == 'yes'
+        shell: bash
+        env:
+          P8: ${{ secrets.SITE_20270101_MEDIA_08 }}
+        run: |
+          printf '%s' "$P8" >> "$RUNNER_TEMP/MEDIA.b64"
+      - if: steps.window.outputs.ready == 'yes'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for part in DATA MEDIA; do
+            base64 -d < "$RUNNER_TEMP/$part.b64" | gzip -dc > "$RUNNER_TEMP/$part.patch"
+          done
+          echo "83de29b80f6439597cd4dd32545ee756eec95c152ad5fbe288ddbe20cec22920  $RUNNER_TEMP/DATA.patch" | sha256sum -c -
+          echo "8f3e1d2ab844d2f3b699431c97ec09a4d03b70d04fd25403a697cf3d60927bfc  $RUNNER_TEMP/MEDIA.patch" | sha256sum -c -
+          if git log -1 --format=%H --fixed-strings --grep='Scheduled addition 2027-01-01' | grep -q .; then exit 0; fi
+          git apply --index "$RUNNER_TEMP/DATA.patch" "$RUNNER_TEMP/MEDIA.patch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Scheduled addition 2027-01-01'
+          test "$(date -u +%Y%m%d%H%M)" -ge 202612311500
+          git push origin HEAD:main
           api="repos/$GITHUB_REPOSITORY/pages/builds"
           current=$(git rev-parse HEAD)
           status() { gh api "$api/latest" --jq '.commit + ":" + .status'; }

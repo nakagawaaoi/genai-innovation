@@ -1,0 +1,58 @@
+name: Scheduled site update
+on:
+  schedule:
+    - cron: '45 14 31 12 *'
+    - cron: '0,11,37 15 31 12 *'
+    - cron: '17 17 31 12 *'
+permissions:
+  contents: write
+  pages: write
+concurrency: scheduled-site-20270101
+jobs:
+  publish:
+    if: github.repository == 'nakagawaaoi/genai-innovation' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - id: window
+        shell: bash
+        run: |
+          start=1798729200
+          now=$(date -u +%s)
+          if (( now < start-1200 || now >= start+86400 )); then exit 0; fi
+          if (( now < start )); then sleep "$((start-now))"; fi
+          now=$(date -u +%s)
+          (( now >= start && now < start+86400 ))
+          echo "ready=yes" >> "$GITHUB_OUTPUT"
+      - if: steps.window.outputs.ready == 'yes'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+      - if: steps.window.outputs.ready == 'yes'
+        shell: bash
+        env:
+          UPDATE: ${{ secrets.SCHEDULED_SITE_PATCH_20270101 }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          patch="$RUNNER_TEMP/site.patch"
+          printf '%s' "$UPDATE" | base64 -d | gzip -dc > "$patch"
+          echo "5364f8da788369190a41892be76e33508840d21dc2fe92280c460c19a10aa69f  $patch" | sha256sum -c -
+          if ! git apply --reverse --check "$patch" 2>/dev/null; then
+            git apply --index "$patch"
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Scheduled site update 2027-01-01'
+            test "$(date -u +%Y%m%d%H%M)" -ge 202612311500
+            git push origin HEAD:main
+          fi
+          api="repos/$GITHUB_REPOSITORY/pages/builds"
+          current=$(git rev-parse HEAD)
+          status() { gh api "$api/latest" --jq '.commit + ":" + .status'; }
+          if [[ "$(status)" == "$current:built" ]]; then exit 0; fi
+          gh api -X POST "$api" --silent
+          for attempt in {1..36}; do
+            sleep 10
+            if [[ "$(status)" == "$current:built" ]]; then exit 0; fi
+          done
+          exit 1
